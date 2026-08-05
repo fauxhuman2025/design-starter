@@ -1,0 +1,27 @@
+# Source repositories and direct LICENSE links (use these to fetch official assets)
+tailwindlabs/heroicons — https://github.com/tailwindlabs/heroicons
+LICENSE (raw): https://raw.githubusercontent.com/tailwindlabs/heroicons/main/LICENSE
+
+tabler/tabler-icons — https://github.com/tabler/tabler-icons
+LICENSE (raw): https://raw.githubusercontent.com/tabler/tabler-icons/main/LICENSE
+
+saadeghi/daisyui — https://github.com/saadeghi/daisyui
+LICENSE (raw): https://raw.githubusercontent.com/saadeghi/daisyui/main/LICENSE
+
+animate-css/animate.css — https://github.com/animate-css/animate.css
+LICENSE (raw): https://raw.githubusercontent.com/animate-css/animate.css/main/LICENSE
+
+necolas/normalize.css — https://github.com/necolas/normalize.css
+LICENSE (raw): https://raw.githubusercontent.com/necolas/normalize.css/main/LICENSE
+
+h5bp/html5-boilerplate — https://github.com/h5bp/html5-boilerplate
+LICENSE (raw): https://raw.githubusercontent.com/h5bp/html5-boilerplate/main/LICENSE
+
+atlemo/SubtlePatterns — https://github.com/atlemo/SubtlePatterns
+LICENSE (repo page): https://github.com/AtleMo/SubtlePatterns (patterns licensed per repo — check each pattern file header)
+
+mrmrs/colors — https://github.com/mrmrs/colors
+LICENSE (raw): https://raw.githubusercontent.com/mrmrs/colors/master/LICENSE
+
+twbs/bootstrap — https://github.com/twbs/bootstrap
+LICENSE (raw): https://raw.githubusercontent.com/twbs/bootstrap/main/LICENSE
