@@ -29,6 +29,23 @@ html,body{margin:0;padding:0;font-family:var(--font-family-base, Inter, system-u
 /* Utility spacing */
 .mt-8{margin-top:2rem}
 
-/* Motion classes */
-.fade-up{opacity:0;transform:translateY(8px);transition:opacity var(--motion-med,300ms) var(--motion-ease,cubic-bezier(.2,.9,.2,1)),transform var(--motion-med,300ms) var(--motion-ease,cubic-bezier(.2,.9,.2,1))}
+/* Motion classes (presets) */
+/* fade-up: entrance animation for content */
+.fade-up{opacity:0;transform:translateY(10px);transition:opacity var(--motion-med,300ms) var(--motion-ease,cubic-bezier(.2,.9,.2,1)),transform var(--motion-med,300ms) var(--motion-ease,cubic-bezier(.2,.9,.2,1))}
 .fade-up.in{opacity:1;transform:none}
+
+/* soft-pop: subtle elevation on hover/focus */
+.subtle-pop{transform-origin:center;transition:transform var(--motion-med,300ms) var(--motion-ease);will-change:transform}
+.subtle-pop:hover{transform:translateY(-6px)}
+
+/* cta-pulse: gentle single pulse when CTA first enters view */
+@keyframes cta-pulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.cta-pulse{animation:cta-pulse var(--motion-slow,520ms) var(--motion-ease,cubic-bezier(.2,.9,.2,1)) 1 both}
+
+/* pulse: subtle ongoing alternation (use sparingly) */
+.pulse{animation:cta-pulse var(--motion-med,300ms) var(--motion-ease,cubic-bezier(.2,.9,.2,1)) infinite alternate}
+
+/* Accessibility: respect reduced motion prefs */
+@media (prefers-reduced-motion: reduce){
+  .fade-up,.subtle-pop,.cta-pulse,.pulse,.btn{transition:none!important;animation:none!important}
+}

@@ -14,8 +14,8 @@
 <body>
   <main class="container">
     <section class="thankyou" aria-labelledby="ty-heading">
-      <div class="hero-img" aria-hidden="true">✓</div>
-      <h1 id="ty-heading" class="h1">Thanks — we’ll be in touch</h1>
+      <div class="hero-img fade-up" aria-hidden="true">✓</div>
+      <h1 id="ty-heading" class="h1 fade-up">Thanks — we’ll be in touch</h1>
       <p class="lead">Your request was received. Check your email for a confirmation and available times. If you don't see it, check your spam folder.</p>
       <div class="mt-8">
         <a class="btn btn-primary" href="Booking.html">Schedule a demo</a>
@@ -24,5 +24,20 @@
       <p class="small mt-8">If you need immediate assistance, call us at <strong>+1 (555) 555-5555</strong></p>
     </section>
   </main>
+
+  <script>
+    // Motion init for opt-in page
+    (function(){
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){ if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+      },{threshold:0.15});
+      document.querySelectorAll('.fade-up').forEach(function(el){ io.observe(el); });
+
+      // Add one-time CTA pulse when CTA enters view
+      var ctas = document.querySelectorAll('.btn-primary');
+      ctas.forEach(function(cta){ io.observe(cta); });
+    })();
+  </script>
 </body>
 </html>

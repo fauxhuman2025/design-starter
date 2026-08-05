@@ -47,12 +47,15 @@
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-grid">
         <div>
-          <h1 id="hero-heading">Beautiful funnels that convert — crafted with intent</h1>
+          <h1 id="hero-heading" class="fade-up">Beautiful funnels that convert — crafted with intent</h1>
           <p class="lead">A refined starter designed for conversion: clear hierarchy, focused CTAs, and subtle motion that draws attention without distraction.</p>
+
           <div class="cta-row" role="group" aria-label="Primary actions">
             <a class="btn btn-primary" href="#lead-form">Get the template</a>
             <a class="btn btn-ghost" href="#how-it-works">See how it works</a>
           </div>
+
+          <p class="form-note" id="how-it-works">This template includes the tokens.json reference and minimal CSS patterns for fast deployment.</p>
         </div>
 
         <form id="lead-form" class="lead-form" onsubmit="return handleGhFormSubmit(event)" novalidate aria-labelledby="hero-heading">
@@ -78,64 +81,111 @@
           <input type="hidden" id="utm_source" name="utm_source" value="" />
           <input type="hidden" id="utm_medium" name="utm_medium" value="" />
 
-          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+          <div class="form-meta" style="margin-top:12px;display:flex;gap:10px;align-items:center">
             <button class="btn btn-primary" type="submit">Claim access — Schedule demo</button>
-            <div class="muted">15-minute demo • No credit card</div>
+            <span class="form-note">15-minute demo • No credit card</span>
           </div>
         </form>
       </div>
-      <p id="how-it-works" style="margin:18px 0 0 0;color:var(--muted)">This template includes the tokens.json reference and minimal CSS patterns for fast deployment.</p>
+
+      <!-- Lightweight confirmation area -->
+      <section style="margin-top:24px;">
+        <h2 style="margin:0 0 8px 0;font-size:20px;color:var(--text)">Why this template</h2>
+        <p style="margin:0;color:var(--muted)">Designed for quick paste into GoHighLevel funnels. Inline critical CSS above ensures hero and form render correctly without external build steps.</p>
+      </section>
+
     </section>
   </main>
 
   <noscript>
-    <div role="alert" style="background:#fff3cd;padding:12px;margin:16px;border-radius:10px;border:1px solid #ffeeba;">
-      JavaScript is required to submit the form. Please enable JavaScript or contact us directly.
+    <div role="alert" style="background:#fff3cd;padding:12px;margin:16px;border-radius:8px;border:1px solid #ffeeba;">
+      This page requires JavaScript to submit the form. Please enable JavaScript or contact us directly.
     </div>
   </noscript>
 
+  <!-- Inline JS: parse UTM params, call ghl_form_submit hook, example fetch (replace URL) -->
   <script>
-    (function(){
-      function param(n){ try { return new URLSearchParams(location.search).get(n) || '' } catch(e){ return '' } }
-      document.addEventListener('DOMContentLoaded', function(){
-        var s = document.getElementById('utm_source'), m = document.getElementById('utm_medium');
-        if(s) s.value = param('utm_source'); if(m) m.value = param('utm_medium');
-      });
-    })();
-
-    function ghl_form_submit(event, data){
-      console.info('ghl_form_submit', data);
+    // Utility: parse URL params for UTM
+    function getParam(name){
+      try {
+        const params = new URLSearchParams(window.location.search);
+        return params.get(name) || '';
+      } catch(e){ return ''; }
     }
 
+    // Fill hidden UTM fields on load
+    document.addEventListener('DOMContentLoaded', function(){
+      document.getElementById('utm_source').value = getParam('utm_source');
+      document.getElementById('utm_medium').value = getParam('utm_medium');
+    });
+
+    // Public hook name expected by GoHighLevel integration
+    function ghl_form_submit(event, formData){
+      // Replace this with your GoHighLevel webhook or integration.
+      // Example: window.parent.postMessage({ type: 'ghl_form_submit', data: formData }, '*');
+      console.info('ghl_form_submit hook called', formData);
+    }
+
+    // Form submit handler: validates, calls the hook, and posts to a placeholder endpoint.
     function handleGhFormSubmit(e){
       e.preventDefault();
-      var f = e.target;
-      if(!f.email.value){ f.email.focus(); return false; }
-      var payload = {
-        first_name: f.first_name.value || '',
-        last_name: f.last_name.value || '',
-        email: f.email.value || '',
-        phone: f.phone.value || '',
-        utm_source: f.utm_source.value || '',
-        utm_medium: f.utm_medium.value || '',
-        page: location.href
+      const form = e.target;
+      // Basic validation
+      if(!form.email.value){ form.email.focus(); return false; }
+
+      const data = {
+        first_name: form.first_name.value || '',
+        last_name: form.last_name.value || '',
+        email: form.email.value || '',
+        phone: form.phone.value || '',
+        utm_source: form.utm_source.value || '',
+        utm_medium: form.utm_medium.value || '',
+        page: window.location.href
       };
 
-      try { ghl_form_submit(e, payload); } catch(err){ console.warn('ghl_form_submit hook failed', err); }
+      // Call the public hook for GoHighLevel workflows
+      try { ghl_form_submit(e, data); } catch(err) { console.warn('ghl_form_submit not defined or failed', err); }
 
+      // Example POST - replace /api/submit with your webhook or GoHighLevel form endpoint
       fetch('/api/submit', {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body: JSON.stringify(payload)
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(data)
       }).then(function(resp){
-        if(resp.ok) location.href = 'Optin.html';
-        else alert('Thanks — we will contact you soon.');
+        // On success, redirect to opt-in/thank-you (replace with your actual path)
+        if(resp.ok){
+          window.location.href = 'Optin.html';
+        } else {
+          alert('Submission received — we will contact you shortly.');
+        }
       }).catch(function(){
-        location.href = 'Optin.html';
+        // Fallback behavior
+        window.location.href = 'Optin.html';
       });
 
       return false;
     }
+
+    // Motion init: entrance animations + CTA pulse (one-time) using IntersectionObserver
+    (function(){
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('in');
+            // If the element is a primary CTA, add a one-time pulse
+            if(entry.target.classList && entry.target.classList.contains('btn-primary')){
+              entry.target.classList.add('cta-pulse');
+            }
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.15});
+
+      // Observe fade-up elements and primary CTAs
+      document.querySelectorAll('.fade-up').forEach(function(el){ io.observe(el); });
+      document.querySelectorAll('.btn-primary').forEach(function(el){ io.observe(el); });
+    })();
   </script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <body>
   <main class="container">
     <section class="frame-wrap" aria-labelledby="book-heading">
-      <h1 id="book-heading" class="h1">Pick a time for a 15‑minute demo</h1>
+      <h1 id="book-heading" class="h1 fade-up">Pick a time for a 15‑minute demo</h1>
       <p class="lead">Choose a suitable slot in the scheduler below. If you don’t see your timezone, please refresh.</p>
 
       <!-- Example iframe — replace src with your scheduler (Calendly, Acuity, etc.) -->
@@ -26,5 +26,16 @@
       <p class="small mt-8">Prefer email? Send your preferred times to <a href="mailto:hello@example.com">hello@example.com</a></p>
     </section>
   </main>
+
+  <script>
+    // Motion init for booking page
+    (function(){
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){ if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+      },{threshold:0.15});
+      document.querySelectorAll('.fade-up').forEach(function(el){ io.observe(el); });
+    })();
+  </script>
 </body>
 </html>
