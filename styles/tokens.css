@@ -34,13 +34,14 @@
   --type-body: 16px;
   --type-small: 13px;
   --line-height: 1.35;
+  --type-h1-line: 1.08;
 
-  /* spacing */
+  /* spacing (increased for breathing room) */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
+  --space-lg: 48px;
+  --space-xl: 64px;
 
   /* radii */
   --radius-sm: 6px;
